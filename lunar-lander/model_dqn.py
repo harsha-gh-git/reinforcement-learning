@@ -191,10 +191,14 @@ class LunarLanderDQL():
                     step=i
                 )
 
+            torch.save(policy_dqn.state_dict(),"./assets/lunar_dql.pt")
+            mlflow.log_artifact(
+                "./assets/lunar_dql.pt",
+                artifact_path="models"
+            )
+
         env.close()
 
-        torch.save(policy_dqn.state_dict(),"./assets/lunar_dql.pt")
-        mlflow.log_artifact("./assets/lunar_dql.pt")
 
         
     def optimize(self,batch,policy_dqn,target_dqn):
@@ -238,8 +242,14 @@ class LunarLanderDQL():
     def test(self,epsidoes):
         env=gym.make('LunarLander-v3',
                 continuous=False,
-                render_mode="human"
+                render_mode="rgb_array"
             )
+
+        env=gym.wrappers.RecordVideo(
+            env,
+            video_folder="./assets/videos/test",
+            episode_trigger=lambda episode:True
+        )
 
         num_state_size=env.observation_space.shape[0]
         num_action_size=env.action_space.n
