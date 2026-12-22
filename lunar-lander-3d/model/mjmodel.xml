@@ -1,0 +1,83 @@
+<mujoco model="simple_3d_lunar_lander">
+  <compiler angle="radian"/>
+
+  <option impratio="10" gravity="0 0 -1.625" integrator="implicitfast" cone="elliptic"/>
+
+  <sensor>
+
+    <!-- Distance to lunar surface -->
+    <rangefinder
+        name="ground_distance"
+        site="altimeter_site"/>
+
+    <!-- Gyroscope: angular velocity -->
+    <gyro
+        name="angular_velocity"
+        site="imu_site"/>
+
+    <!-- Accelerometer -->
+    <accelerometer
+        name="linear_acceleration"
+        site="imu_site"/>
+
+    <!-- Orientation -->
+    <framequat
+        name="orientation"
+        objtype="site"
+        objname="imu_site"/>
+
+    <!-- Linear velocity -->
+    <framelinvel
+        name="linear_velocity"
+        objtype="site"
+        objname="imu_site"/>
+
+  </sensor>
+
+  <visual>
+    <global azimuth="135" elevation="-25"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.7 0.7 0.7" specular="0.1 0.1 0.1"/>
+    <rgba haze="0.05 0.05 0.08 1"/>
+  </visual>
+
+  <default>
+    <joint armature="0.01" damping="0.05"/>
+    <geom condim="4" friction="1 0.1 0.1" solref="0.01"/>
+    <site size="0.035 0.005 0.005" rgba="1 0.2 0.1 1"/>
+  </default>
+
+  <worldbody>
+    <geom name="lunar_ground" size="20 20 0.1" type="plane" rgba="0.45 0.43 0.4 1"/>
+    <camera name="overview" quat="0.797714 0.513472 0.171157 0.265905" pos="7 -9 6"/>
+    <light pos="0 0 8" type="directional"/>
+    <body name="lander" pos="0 0 4">
+      <joint name="lander_free" type="free" armature="0" damping="0"/>
+      <geom name="lander_body" size="0.65 0.8" type="cylinder" rgba="0.72 0.74 0.78 1" mass="120"/>
+      <geom name="equipment_deck" size="0.48 0.48 0.18" pos="0 0 0.88" type="box" rgba="0.85 0.72 0.35 1" mass="12"/>
+      <geom name="leg_front" size="0.075 0.725913" pos="0.715 0.715 -0.9" quat="0.937461 0.246137 -0.246137 0" type="capsule" rgba="0.65 0.67 0.7 1" mass="4"/>
+      <geom name="leg_back" size="0.075 0.725913" pos="-0.715 -0.715 -0.9" quat="0.937461 -0.246137 0.246137 0" type="capsule" rgba="0.65 0.67 0.7 1" mass="4"/>
+      <geom name="leg_left" size="0.075 0.725913" pos="-0.715 0.715 -0.9" quat="0.937461 0.246137 0.246137 0" type="capsule" rgba="0.65 0.67 0.7 1" mass="4"/>
+      <geom name="leg_right" size="0.075 0.725913" pos="0.715 -0.715 -0.9" quat="0.937461 -0.246137 -0.246137 0" type="capsule" rgba="0.65 0.67 0.7 1" mass="4"/>
+      <geom name="foot_front" size="0.22 0.045" pos="1.05 1.05 -1.45" type="cylinder" rgba="0.25 0.25 0.28 1" mass="1.5"/>
+      <geom name="foot_back" size="0.22 0.045" pos="-1.05 -1.05 -1.45" type="cylinder" rgba="0.25 0.25 0.28 1" mass="1.5"/>
+      <geom name="foot_left" size="0.22 0.045" pos="-1.05 1.05 -1.45" type="cylinder" rgba="0.25 0.25 0.28 1" mass="1.5"/>
+      <geom name="foot_right" size="0.22 0.045" pos="1.05 -1.05 -1.45" type="cylinder" rgba="0.25 0.25 0.28 1" mass="1.5"/>
+      <site name="main_engine" pos="0 0 -0.92" rgba="0.1 0.4 1 1"/>
+      <site name="side_x_positive" pos="0.68 0 0.15" rgba="0.2 1 0.2 1"/>
+      <site name="side_x_negative" pos="-0.68 0 0.15" rgba="0.2 1 0.2 1"/>
+      <site name="side_y_positive" pos="0 0.68 0.15" rgba="0.2 1 0.2 1"/>
+      <site name="side_y_negative" pos="0 -0.68 0.15" rgba="0.2 1 0.2 1"/>
+      <!-- Inside the lander body -->
+      <site name="imu_site"
+            pos="0 0 0.3"
+            size="0.04"/>
+
+      <!-- Rangefinder points along local +Z.
+          Rotate it 180 degrees around X to point downward. -->
+      <site name="altimeter_site"
+            pos="0 0 -0.85"
+            quat="0 1 0 0"
+            size="0.04"/>
+    </body>
+  </worldbody>
+</mujoco>
