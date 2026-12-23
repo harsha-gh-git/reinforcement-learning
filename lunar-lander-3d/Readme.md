@@ -21,16 +21,19 @@ Environment
 It gives a initial random push in the 3d coordinate space. The space craft is intended to land at the given destination coordinates. the destination is marked at (0,0,0). the space craft might be left at any point in the coordinate space and given a random push but limits to 100 on every direction
 
 
-Truncated
-if the number of steps exceeds 3000 steps
-if time is beyond 30s
+Truncated conditions
+An episode is truncated when either condition is met:
+1. The agent exceeds 3,000 environment steps.
+2. The elapsed simulation time exceeds 30 seconds.
 
 
 
-Terminated 
-if the space craft turns upside down
-if the space craft lands beyond a velocity making a crash where the legs wont be able to take the force
-if it goes beyond the designated 100 units in all directions.
+Terminated conditions
+An episode is terminated when any of these conditions occurs:
+1. Upside down: The spacecraft orientation exceeds the permitted tilt angle.
+2. Crash landing: The spacecraft contacts the ground with excessive landing velocity.
+3. Out of bounds: The spacecraft moves outside the permitted world boundaries of ±100 units on any axis.
+4. Successful landing: The spacecraft reaches the designated landing area with acceptable velocity and orientation.
 
 
 
